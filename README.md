@@ -375,7 +375,7 @@ limit answers are in [`docs/threat-model.md`](docs/threat-model.md).
 
 ## Status & roadmap
 
-Current release: **v0.11.0** (2026-11-09), serving MCP `2026-07-28` and
+Current release: **v0.12.0** (2026-12-03), serving MCP `2026-07-28` and
 `2025-11-25` side by side. The handshake-era surface has been complete
 since v0.4; the releases after it were hardening, quality gates, host-API
 ergonomics driven by real consumers, and the 2026-07-28 revision. The full per-release history — including

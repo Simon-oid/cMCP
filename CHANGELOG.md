@@ -9,6 +9,13 @@ legacy handshake revision (`CMCP_PROTOCOL_VERSION`) and the modern one
 
 ## Unreleased
 
+## v0.12.0 — macOS, resource templates, completion (2026-12-03)
+
+Additive on top of v0.11.0: new server functions for resource templates
+and completion, macOS as a supported platform, and a fix for a schema
+regex that could exhaust memory at compile time. No public function or
+struct changed shape.
+
 - **Fix: a schema regex could make `regcomp` allocate gigabytes** (nightly
   fuzz, issue #2). glibc expands `x+` and `x{n,m}` by copying the repeated
   subtree, so stacked or nested repetition grows multiplicatively at compile
