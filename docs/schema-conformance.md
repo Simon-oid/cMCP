@@ -169,6 +169,14 @@ quantifiers (`?`, `*`, `+`, `{n}`, `{n,m}`), anchors (`^`, `$`),
 and `[]` classes will behave identically under Ajv and cMCP. The
 TS SDK's `zod-to-json-schema` defaults emit ASCII-class patterns.
 
+**Compile-cost bound.** glibc compiles `x+` as `xx*` and `x{n,m}` as up
+to m copies of `x`, so stacked or nested repetition multiplies the
+compiled size (`((a{255}){255}){255}` would be about 16 million nodes).
+Before compiling, cMCP estimates that size and drops any pattern above
+10 000 nodes, exactly as it drops a pattern that does not compile: the
+value is not rejected on that keyword's account. Ordinary patterns such
+as `^[a-z0-9_-]{1,64}$` cost well under 100.
+
 If you need ECMAScript-flavour regex semantics (lookahead, `\d`,
 etc.), pin them in the schema using POSIX equivalents OR move the
 constraint into the handler.

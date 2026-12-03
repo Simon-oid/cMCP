@@ -13,7 +13,7 @@ Three static link targets, share-and-stack:
 libcmcp_core.a    json + rpc + schema + types + transport_stdio
                   + transport_http (server) + transport_http_client
                   + era + http_modern + seal + sha256
-                  + schema_check + schema_format + xheader
+                  + schema_check + schema_format + schema_regex + xheader
 libcmcp_server.a  + server.c + worker.c + mrtr.c + subscriptions.c
                                                   (depends on core)
 libcmcp_client.a  + client.c + session.c + client_modern.c
@@ -32,6 +32,7 @@ legacy code paths stay as they were:
 | `subscriptions.c` | `subscriptions/listen` registry and notification fan-out |
 | `http_modern.c` | Streamable HTTP request metadata: `Mcp-*` header checks (server) and construction (client), base64 sentinel, status mapping |
 | `schema_check.c`, `schema_format.c`, `xheader.c` | schema checks at registration, `format` checks, `x-mcp-header` lint / comparison / extraction |
+| `schema_regex.c` | `pattern` / `patternProperties`: compile-cost bound in front of `regcomp`, process-wide compiled-regex cache |
 | `client_modern.c` | client `_meta`, MRTR retry construction, discover parsing |
 
 The per-phase design notes (why each rule exists, what was tested) are

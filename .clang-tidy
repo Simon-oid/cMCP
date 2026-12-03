@@ -29,6 +29,7 @@ Checks: >
   -bugprone-assignment-in-if-condition,
   -bugprone-narrowing-conversions,
   -bugprone-signed-char-misuse,
+  -bugprone-signed-bitwise,
   -bugprone-multi-level-implicit-pointer-conversion,
   -cert-dcl37-c,
   -cert-dcl51-cpp,
@@ -49,6 +50,11 @@ Checks: >
 #
 # NOTE: bugprone-narrowing-conversions / -signed-char-misuse: too noisy
 #   on a JSON parser that does intentional codepoint↔byte conversions.
+#
+# NOTE: bugprone-signed-bitwise (new in clang-tidy 23): flags `c & 0xE0`
+#   when `c` is an `unsigned char`, because integer promotion makes the
+#   operand a (non-negative) `int`. Every hit is a byte or mode mask of
+#   that shape (UTF-8 lead bytes, base64, st_mode), none can be negative.
 #
 # NOTE: bugprone-multi-level-implicit-pointer-conversion: `void**`
 #   out-params are idiomatic; documented in the umbrella header.

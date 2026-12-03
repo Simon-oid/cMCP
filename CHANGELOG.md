@@ -9,6 +9,16 @@ legacy handshake revision (`CMCP_PROTOCOL_VERSION`) and the modern one
 
 ## Unreleased
 
+- **Fix: a schema regex could make `regcomp` allocate gigabytes** (nightly
+  fuzz, issue #2). glibc expands `x+` and `x{n,m}` by copying the repeated
+  subtree, so stacked or nested repetition grows multiplicatively at compile
+  time: a 38-byte `patternProperties` key reached 2.7 GB. Tool schemas reach
+  a client from servers it does not control, so this was a remote memory
+  exhaustion. `pattern` and `patternProperties` now go through
+  `src/schema_regex.c`, which estimates the compiled size first and drops a
+  pattern above 10 000 nodes the way it drops one that fails to compile
+  (`tests/test_schema_regex.c`; the fuzz input is now a seed). The regex
+  cache moved there from `schema.c` unchanged.
 - **macOS support**: the library and the whole test suite build and pass
   on macOS, now a CI job. `pthread_tryjoin_np` (glibc) became an exit flag
   the client's reader sets; `MSG_NOSIGNAL` / `SOCK_CLOEXEC` fall back to

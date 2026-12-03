@@ -35,7 +35,7 @@ libcurl (for the Streamable HTTP client transport).
   the Python SDK** on the same workload. SDK versions, methodology and
   the command to reproduce in
   [`docs/perf-baselines.md`](docs/perf-baselines.md#current-numbers-2026-11-08).
-- **<!-- test-stats -->4,436 assertions across 39 test binaries<!-- /test-stats -->**, all green under
+- **<!-- test-stats -->4,456 assertions across 40 test binaries<!-- /test-stats -->**, all green under
   valgrind, ASan/UBSan, and TSan on every push.
 - **Conformance-tested in both wire roles** against the official MCP
   TypeScript reference SDK, plus a replay gate over captured wire
@@ -407,7 +407,7 @@ include/      public headers (cmcp.h, cmcp_json.h, cmcp_types.h,
 src/          json, rpc, schema, types, http_parser, transport_stdio,
               transport_http (server), transport_http_client, and the
               2026-07-28 rules: era, seal + sha256, http_modern,
-              schema_check, schema_format, xheader → libcmcp_core.a
+              schema_check, schema_format, schema_regex, xheader → libcmcp_core.a
               server, worker, mrtr, subscriptions, uri_template → libcmcp_server.a
               client, session, client_modern → libcmcp_client.a
 build/        generated objects + archives (gitignored); `make clean` wipes it

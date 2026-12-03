@@ -32,7 +32,8 @@ endif
 # Lists are wildcard-matched so the Makefile naturally grows as phases land.
 CORE_CANDIDATES   := src/json.c src/rpc.c src/schema.c src/types.c src/era.c \
                      src/sha256.c src/seal.c src/http_modern.c \
-                     src/schema_check.c src/schema_format.c src/xheader.c \
+                     src/schema_check.c src/schema_format.c src/schema_regex.c \
+                     src/xheader.c \
                      src/http_parser.c \
                      src/transport_stdio.c src/transport_http.c \
                      src/transport_http_client.c
@@ -546,12 +547,12 @@ FUZZ_BINS    := fuzz/fuzz_json fuzz/fuzz_rpc fuzz/fuzz_schema fuzz/fuzz_http \
 # not the whole transport stack.
 FUZZ_JSON_SRC   := src/json.c
 FUZZ_RPC_SRC    := src/json.c src/rpc.c src/types.c
-FUZZ_SCHEMA_SRC := src/json.c src/schema.c src/schema_format.c
+FUZZ_SCHEMA_SRC := src/json.c src/schema.c src/schema_format.c src/schema_regex.c
 FUZZ_HTTP_SRC   := src/http_parser.c
 FUZZ_SEAL_SRC   := src/json.c src/seal.c src/sha256.c
 FUZZ_URI_TEMPLATE_SRC := src/uri_template.c
 FUZZ_MODERN_SRC := src/json.c src/rpc.c src/types.c src/era.c src/schema.c \
-                   src/schema_format.c \
+                   src/schema_format.c src/schema_regex.c \
                    src/schema_check.c src/xheader.c src/http_parser.c \
                    src/http_modern.c src/seal.c src/sha256.c src/mrtr.c \
                    src/subscriptions.c
